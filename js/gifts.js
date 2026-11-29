@@ -121,7 +121,7 @@ const GiftArt = (() => {
   }
 
   /* ---------- décorations ---------- */
-  function bow(rib, s) {
+  function bow(rib, s, id) {
     const dk = shade(rib, -0.38), lt = shade(rib, 0.35);
     const half = `
       <path d="M-1.5 1.5 C-4 6 -6.5 10.5 -9.5 15.5 L-6.8 14 L-5.6 17.5 C-3.6 12 -1.6 7 1.2 2Z" fill="${rib}"/>
@@ -132,14 +132,14 @@ const GiftArt = (() => {
     return `<g transform="scale(${s})">
       <g>${half}</g><g transform="scale(-1 1)">${half}</g>
       <rect x="-3.6" y="-3.4" width="7.2" height="6.8" rx="2.4" fill="${rib}"/>
-      <rect x="-3.6" y="-3.4" width="7.2" height="6.8" rx="2.4" fill="url(#knot)" />
+      <rect x="-3.6" y="-3.4" width="7.2" height="6.8" rx="2.4" fill="url(#knot-${id})" />
       <path d="M-2.2 -2 h4.4" stroke="${lt}" stroke-width=".7" stroke-linecap="round" opacity=".8"/>
     </g>`;
   }
-  function holly(s) {
-    const leaf = `<path d="M0 0 C3 -2.5 6 -1.5 8.5 -4.2 C8.8 -2.2 10.6 -1.2 12.8 -2 C12 .2 13 2 15 2.6 C13 3.6 12 5.2 12.6 7.2 C10.6 6.2 9 6.6 8 8.2 C7 6.2 5 5.2 3 5.6 C3.4 3.6 2 1.6 0 0Z" fill="url(#leaf)" stroke="#8a6424" stroke-width=".35"/>
+  function holly(s, id) {
+    const leaf = `<path d="M0 0 C3 -2.5 6 -1.5 8.5 -4.2 C8.8 -2.2 10.6 -1.2 12.8 -2 C12 .2 13 2 15 2.6 C13 3.6 12 5.2 12.6 7.2 C10.6 6.2 9 6.6 8 8.2 C7 6.2 5 5.2 3 5.6 C3.4 3.6 2 1.6 0 0Z" fill="url(#leaf-${id})" stroke="#8a6424" stroke-width=".35"/>
       <path d="M1 1 C5 2 9 3 13.5 2.6" stroke="#8a6424" stroke-width=".4" fill="none" opacity=".8"/>`;
-    const berry = (x, y) => `<circle cx="${x}" cy="${y}" r="2.3" fill="url(#berry)"/><circle cx="${x - 0.7}" cy="${y - 0.8}" r=".6" fill="#fff" opacity=".7"/>`;
+    const berry = (x, y) => `<circle cx="${x}" cy="${y}" r="2.3" fill="url(#berry-${id})"/><circle cx="${x - 0.7}" cy="${y - 0.8}" r=".6" fill="#fff" opacity=".7"/>`;
     return `<g transform="scale(${s})">
       <g transform="rotate(-24)">${leaf}</g>
       <g transform="scale(-1 1) rotate(-24)">${leaf}</g>
@@ -147,23 +147,44 @@ const GiftArt = (() => {
       ${berry(-2.2, -0.6)}${berry(2.2, -1.2)}${berry(0, 2)}
     </g>`;
   }
-  function twine(s) {
+  function twine(s, id) {
     const strand = d => `<path d="${d}" fill="none" stroke="#f6eee0" stroke-width="1.35" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#b51c2d" stroke-width="1.35" stroke-dasharray="1.1 1.1" stroke-linecap="round"/>`;
     const half = strand("M0 0 C-4 -7 -12 -8 -11 -2.5 C-10.4 .8 -4.5 .8 0 0") + strand("M0 .3 C-1.8 4 -3.6 7.5 -6.4 10.5");
     return `<g transform="scale(${s})">
       <g>${half}</g><g transform="scale(-1 1)">${half}</g>
-      <circle r="1.6" fill="#b51c2d"/><circle r="1.6" fill="url(#knot)"/>
-      <g transform="translate(7 -1) rotate(12)"><path d="${starPath(0, 0, 3.6)}" fill="url(#leaf)" stroke="#8a6424" stroke-width=".3"/></g>
+      <circle r="1.6" fill="#b51c2d"/><circle r="1.6" fill="url(#knot-${id})"/>
+      <g transform="translate(7 -1) rotate(12)"><path d="${starPath(0, 0, 3.6)}" fill="url(#leaf-${id})" stroke="#8a6424" stroke-width=".3"/></g>
     </g>`;
   }
-  function tag(x, y, ax, ay, content, stock) {
+  function tag(x, y, ax, ay, content, stock, id) {
     return `<path d="M${ax + 1} ${ay + 1} C${ax + 6} ${ay + 6} ${x - 2} ${y - 12} ${x} ${y - 5.6}" fill="none" stroke="#5b3a1e" stroke-width=".45"/>
       <g transform="translate(${x} ${y}) rotate(-9)">
         <path d="M-3.2 -6.2 L3.2 -6.2 L5.4 -4 L5.4 7.6 L-5.4 7.6 L-5.4 -4 Z" fill="${stock}" stroke="rgba(60,30,10,.35)" stroke-width=".3"/>
-        <path d="M-3.2 -6.2 L3.2 -6.2 L5.4 -4 L5.4 7.6 L-5.4 7.6 L-5.4 -4 Z" fill="url(#tagsh)"/>
+        <path d="M-3.2 -6.2 L3.2 -6.2 L5.4 -4 L5.4 7.6 L-5.4 7.6 L-5.4 -4 Z" fill="url(#tagsh-${id})"/>
         <circle cx="0" cy="-3.8" r=".8" fill="#5b3a1e"/>
         ${content}
       </g>`;
+  }
+
+  /* ---------- dégradés et grain (inclus dans chaque SVG : Safari iOS) ---------- */
+  function sharedDefs(id, seed) {
+    const r = rand(seed * 13 + 5);
+    let specks = "";
+    for (let i = 0; i < 22; i++) {
+      const dark = r() > 0.35;
+      specks += `<circle cx="${(r() * 12).toFixed(2)}" cy="${(r() * 12).toFixed(2)}" r="${(0.12 + r() * 0.22).toFixed(2)}" fill="${dark ? "#2a0a05" : "#fff8e8"}" opacity="${(0.12 + r() * 0.22).toFixed(2)}"/>`;
+    }
+    return `
+      <pattern id="gr-${id}" patternUnits="userSpaceOnUse" width="12" height="12">${specks}</pattern>
+      <linearGradient id="shH-${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".2" stop-color="#000" stop-opacity=".05"/><stop offset=".62" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+      <linearGradient id="shR-${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".28" stop-color="#000" stop-opacity=".02"/><stop offset=".55" stop-color="#fff" stop-opacity=".14"/><stop offset=".75" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+      <linearGradient id="shV-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".16" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+      <linearGradient id="lidV-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+      <radialGradient id="floor-${id}"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <radialGradient id="knot-${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient>
+      <linearGradient id="leaf-${id}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbe7ad"/><stop offset=".5" stop-color="#d9ad55"/><stop offset="1" stop-color="#9c7029"/></linearGradient>
+      <radialGradient id="berry-${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#ff5a68"/><stop offset=".6" stop-color="#c0182b"/><stop offset="1" stop-color="#6d0712"/></radialGradient>
+      <linearGradient id="tagsh-${id}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>`;
   }
 
   /* ---------- assemblage ---------- */
@@ -185,27 +206,29 @@ const GiftArt = (() => {
       <pattern id="tw-${id}" patternUnits="userSpaceOnUse" width="2.2" height="2.2" patternTransform="rotate(45)"><rect width="2.2" height="2.2" fill="#f6eee0"/><rect width="1.1" height="2.2" fill="#b51c2d"/></pattern>
       <linearGradient id="rv-${id}" x1="0" x2="1"><stop offset="0" stop-color="${shade(rib, -0.35)}"/><stop offset=".18" stop-color="${rib}"/><stop offset=".5" stop-color="${shade(rib, 0.3)}"/><stop offset=".82" stop-color="${rib}"/><stop offset="1" stop-color="${shade(rib, -0.35)}"/></linearGradient>
       <linearGradient id="rh-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${shade(rib, -0.35)}"/><stop offset=".18" stop-color="${rib}"/><stop offset=".5" stop-color="${shade(rib, 0.3)}"/><stop offset=".82" stop-color="${rib}"/><stop offset="1" stop-color="${shade(rib, -0.35)}"/></linearGradient>
+      ${sharedDefs(id, day)}
       <clipPath id="cb-${id}"><path d="${S.body}"/></clipPath>
       <clipPath id="cl-${id}"><path d="${S.lidFront}"/></clipPath>
       <clipPath id="ct-${id}"><path d="${S.lidTop}"/></clipPath>`;
 
-    const shadeH = S.round ? "url(#shR)" : "url(#shH)";
+    const shadeH = S.round ? `url(#shR-${id})` : `url(#shH-${id})`;
     const body = `
-      <ellipse cx="${cx}" cy="${S.bodyBottom + 0.5}" rx="${S.bodyW * 0.56}" ry="3" fill="url(#floor)"/>
+      <ellipse cx="${cx}" cy="${S.bodyBottom + 0.5}" rx="${S.bodyW * 0.56}" ry="3" fill="url(#floor-${id})"/>
       <g clip-path="url(#cb-${id})">
-        <rect ${box(S.bodyBox)} fill="url(#p-${id})" filter="url(#grain)"/>
+        <rect ${box(S.bodyBox)} fill="url(#p-${id})"/>
+        <rect ${box(S.bodyBox)} fill="url(#gr-${id})"/>
         <rect ${box(S.bodyBox)} fill="${shadeH}"/>
         <rect x="${cx - rw / 2}" y="${S.bodyBox[1]}" width="${rw}" height="${S.bodyBox[3]}" fill="${ribFill}"/>
         ${S.rh ? (S.round ? `<path d="${S.rh}" fill="${ribFillH}"/>` : `<path d="${isTwine ? S.rh.replace(/v8/, "v" + rw).replace(/M(\S+) (\S+)/, (m, a, b) => `M${a} ${+b + 4 - rw / 2}`) : S.rh}" fill="${ribFillH}"/>`) : ""}
-        <rect ${box(S.bodyBox)} fill="url(#shV)"/>
+        <rect ${box(S.bodyBox)} fill="url(#shV-${id})"/>
       </g>
       <path d="${S.body}" fill="none" stroke="rgba(40,0,5,.35)" stroke-width=".35"/>`;
 
     let topperSvg = "";
     const sc = shapeKind === "tall" ? 0.85 : shapeKind === "flat" ? 0.9 : 1;
-    if (topper === "bow") topperSvg = bow(rib, sc);
-    else if (topper === "holly") topperSvg = holly(sc * 1.05);
-    else topperSvg = twine(sc * 1.15);
+    if (topper === "bow") topperSvg = bow(rib, sc, id);
+    else if (topper === "holly") topperSvg = holly(sc * 1.05, id);
+    else topperSvg = twine(sc * 1.15, id);
 
     const [ax, ay] = S.anchor;
     const tagContent = solo
@@ -216,20 +239,22 @@ const GiftArt = (() => {
     const lid = `
       <g class="gift-lid">
         <g clip-path="url(#ct-${id})">
-          <rect ${box(S.topBox)} fill="url(#p-${id})" filter="url(#grain)"/>
+          <rect ${box(S.topBox)} fill="url(#p-${id})"/>
+          <rect ${box(S.topBox)} fill="url(#gr-${id})"/>
           <rect ${box(S.topBox)} fill="#fff" opacity=".16"/>
           <rect x="${cx - rw / 2}" y="${S.topBox[1]}" width="${rw}" height="${S.topBox[3]}" fill="${ribFill}"/>
           <rect x="${S.topBox[0]}" y="${ay - (isTwine ? 1.1 : 1.6)}" width="${S.topBox[2]}" height="${isTwine ? 2.2 : 3.2}" fill="${ribFillH}" opacity=".95"/>
         </g>
         <g clip-path="url(#cl-${id})">
-          <rect ${box(S.lidBox)} fill="url(#p-${id})" filter="url(#grain)"/>
+          <rect ${box(S.lidBox)} fill="url(#p-${id})"/>
+          <rect ${box(S.lidBox)} fill="url(#gr-${id})"/>
           <rect ${box(S.lidBox)} fill="${shadeH}"/>
           <rect x="${cx - rw / 2}" y="${S.lidBox[1]}" width="${rw}" height="${S.lidBox[3]}" fill="${ribFill}"/>
-          <rect ${box(S.lidBox)} fill="url(#lidV)"/>
+          <rect ${box(S.lidBox)} fill="url(#lidV-${id})"/>
         </g>
         <path d="${S.lidFront}" fill="none" stroke="rgba(40,0,5,.35)" stroke-width=".35"/>
         <path d="${S.lidTop}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width=".3"/>
-        ${showTag ? tag(S.tag[0], S.tag[1], ax, ay, tagContent, isTwine || baseK === "kraft" ? C.cream : C.kraft) : ""}
+        ${showTag ? tag(S.tag[0], S.tag[1], ax, ay, tagContent, isTwine || baseK === "kraft" ? C.cream : C.kraft, id) : ""}
         <g transform="translate(${ax} ${ay})"><g class="bow">${topperSvg}</g></g>
       </g>`;
 

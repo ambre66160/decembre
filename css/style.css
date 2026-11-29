@@ -170,7 +170,6 @@ button { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-
   --pad: clamp(10px, 2.2vw, 24px);
   --bw: clamp(6px, 1.1vw, 11px);
   position: relative; width: var(--cw); margin: 64px auto 20px;
-  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .6));
 }
 .cab-crown {
   position: relative; height: clamp(84px, 12vw, 130px); margin: 0 7% calc(-1 * var(--bw));
@@ -205,7 +204,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-
     repeating-linear-gradient(95deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 7px) padding-box,
     var(--lacquer) padding-box,
     var(--gold-frame) border-box;
-  box-shadow: inset 0 0 0 1px rgba(255, 230, 170, .35), inset 0 2px 30px rgba(0, 0, 0, .45);
+  box-shadow: inset 0 0 0 1px rgba(255, 230, 170, .35), inset 0 2px 30px rgba(0, 0, 0, .45), 0 40px 60px rgba(0, 0, 0, .55);
 }
 .cab-body::before {
   content: ""; position: absolute; inset: calc(var(--pad) * .45); border-radius: 12px; pointer-events: none;
@@ -234,7 +233,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-
 /* ---------- Paquet cadeau ---------- */
 .gift {
   position: relative; border: 0; background: none; cursor: pointer; padding: 0;
-  container-type: size; -webkit-tap-highlight-color: transparent; outline: none;
+  -webkit-tap-highlight-color: transparent; outline: none;
 }
 .niche {
   position: absolute; inset: 0; border-radius: 6px; overflow: hidden;
@@ -255,15 +254,15 @@ button { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-
 .plaque {
   position: absolute; left: 50%; top: 4%; z-index: 2; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: .3em;
-  font-family: var(--display); font-weight: 700; font-size: clamp(11px, 9cqmin, 22px); line-height: 1;
+  font-family: var(--display); font-weight: 700; font-size: clamp(12px, 1.7vw, 20px); line-height: 1;
   padding: .28em .7em; border-radius: 4px; color: #4a0c16;
   background: var(--gold-frame);
   box-shadow: 0 2px 4px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .4);
 }
-.big .plaque { font-size: clamp(13px, 7cqmin, 28px); }
+.big .plaque { font-size: clamp(14px, 2.3vw, 26px); }
 .plaque .lock { display: none; width: .8em; height: .8em; }
 .plaque .lock svg { width: 100%; height: 100%; display: block; }
-.gift:not(.solo) .gift-inner { inset: 15% 3% 5% 3%; container-type: size; opacity: 0; }
+.gift:not(.solo) .gift-inner { inset: 15% 3% 5% 3%; opacity: 0; }
 body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-bezier(.2, 1, .3, 1) var(--delay) backwards; }
 @keyframes drop {
   0% { opacity: 0; transform: translateY(-40%) scale(.8) rotate(-4deg); }
@@ -275,7 +274,7 @@ body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-
 
 .gift-inner {
   position: absolute; inset: 0;
-  transition: transform .5s cubic-bezier(.2, .9, .3, 1.3), filter .4s;
+  transition: transform .5s cubic-bezier(.2, .9, .3, 1.3), opacity .4s;
 }
 .gift-glow {
   position: absolute; left: 0; right: 0; bottom: 40%; height: 55%;
@@ -285,7 +284,6 @@ body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-
 .gift-art {
   position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
   transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 100%;
-  filter: drop-shadow(0 1.5cqmin 2cqmin rgba(0, 0, 0, .45));
 }
 .gift-art .gift-lid {
   transform-box: fill-box; transform-origin: 12% 100%;
@@ -293,9 +291,9 @@ body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-
 }
 .gift-art .bow { transform-box: fill-box; transform-origin: 50% 70%; }
 .gift-icon {
-  position: absolute; left: 50%; bottom: 68%; width: 15cqmin; height: 15cqmin;
+  position: absolute; left: 50%; bottom: 68%; width: 15%; aspect-ratio: 1;
   transform: translate(-50%, 40%) scale(.3); opacity: 0;
-  color: var(--gold-2); filter: drop-shadow(0 0 2cqmin rgba(255, 220, 140, .9));
+  color: var(--gold-2); filter: drop-shadow(0 0 4px rgba(255, 220, 140, .9));
   transition: transform .8s cubic-bezier(.2, 1.4, .4, 1) .15s, opacity .5s .15s;
 }
 .gift-icon svg { width: 100%; height: 100%; display: block; }
@@ -309,9 +307,9 @@ body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-
 .gift:focus-visible .niche { box-shadow: 0 0 0 3px var(--ivory), 0 0 24px rgba(255, 230, 160, .8); }
 
 /* verrouillé */
-.gift.locked .gift-inner { filter: saturate(.85) brightness(.74); }
+.gift.locked .gift-art { opacity: .74; }
 .gift.locked .plaque .lock { display: block; }
-.gift.locked .plaque { filter: saturate(.6) brightness(.85); }
+.gift.locked .plaque { opacity: .85; }
 .gift.locked { cursor: not-allowed; }
 .gift-inner.nope { animation: nope .5s ease; }
 @keyframes nope {
