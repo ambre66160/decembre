@@ -36,13 +36,12 @@
 
   /* ---------- Apparence des paquets ---------- */
   const THEMES = [
-    { c1: "#a32c3e", c2: "#5c1120", rb: "#ecc97f", rb2: "#a8813e" }, // bordeaux / or
-    { c1: "#2f7357", c2: "#123627", rb: "#f5ecd9", rb2: "#c9bb9e" }, // émeraude / ivoire
-    { c1: "#2e4478", c2: "#121d3b", rb: "#ecc97f", rb2: "#a8813e" }, // nuit / or
-    { c1: "#f6efe1", c2: "#d6c7ab", rb: "#a8283c", rb2: "#681322" }, // ivoire / rouge
-    { c1: "#e6c47c", c2: "#a37731", rb: "#7b1e2e", rb2: "#4a0d18" }, // or / bordeaux
-    { c1: "#dca8a4", c2: "#9e5a58", rb: "#fbf3e6", rb2: "#d5c4a8" }, // rose poudré / ivoire
-    { c1: "#21463a", c2: "#0d231b", rb: "#c63a3a", rb2: "#7d1d1d" }, // sapin / rouge
+    { c1: "#cf2f40", c2: "#7e0f1d", rb: "#f2d48c", rb2: "#a8813e" }, // rouge / or
+    { c1: "#f1d18b", c2: "#a67a32", rb: "#a51d2e", rb2: "#5e0d18" }, // or / rouge
+    { c1: "#f8f0e1", c2: "#d8c6a4", rb: "#b8202f", rb2: "#6d1020" }, // ivoire / rouge
+    { c1: "#8a1322", c2: "#45060f", rb: "#f2d48c", rb2: "#a8813e" }, // bordeaux / or
+    { c1: "#e2b65c", c2: "#8c6122", rb: "#fbf3e2", rb2: "#cdbb98" }, // or profond / ivoire
+    { c1: "#e0404f", c2: "#98172b", rb: "#fbf3e2", rb2: "#cdbb98" }, // rouge vif / ivoire
   ];
   const PATTERNS = [
     "radial-gradient(rgba(255,255,255,.16) 14%, transparent 17%) 0 0 / 10cqmin 10cqmin",
@@ -55,7 +54,7 @@
   const MELODY_CYCLE = ["jingle", "wish", "deck", "noel", "hark", "carol", "silent", "joy"];
 
   function themeVars(day) {
-    const t = day === 24 ? THEMES[4] : THEMES[(day * 3 + Math.floor(day / 7)) % THEMES.length];
+    const t = day === 24 ? THEMES[1] : THEMES[(day * 3 + Math.floor(day / 7)) % THEMES.length];
     const p = PATTERNS[(day * 5) % PATTERNS.length];
     return `--c1:${t.c1};--c2:${t.c2};--rb:${t.rb};--rb2:${t.rb2};--pattern:${p};`;
   }
@@ -77,14 +76,15 @@
   }
 
   function giftInner(day, type, solo = false) {
-    return `
+    const niche = solo ? "" : `<span class="niche" aria-hidden="true"></span><span class="plaque"><em class="lock">${LOCK}</em>${day}</span>`;
+    return `${niche}
       <div class="gift-inner">
         <div class="gift-shadow"></div>
         <div class="gift-glow"></div>
         ${solo ? '<div class="gift-beam"></div>' : ""}
         <div class="gift-body"><span class="ribbon-v"></span><span class="ribbon-h"></span></div>
         <div class="gift-lid"><span class="ribbon-v"></span><div class="bow"><i></i><i></i><b></b></div></div>
-        <span class="gift-tag"><span>${day}</span><em class="lock">${LOCK}</em></span>
+        <span class="gift-tag">${solo ? `<span>${day}</span>` : `<span class="tag-heart">${ICONS.compliment}</span>`}</span>
         <span class="gift-icon">${ICONS[type] || ICONS.compliment}</span>
       </div>`;
   }
@@ -127,11 +127,11 @@
     const today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
     const start = new Date(ANNEE, 11, 1), xmas = new Date(ANNEE, 11, 25);
     const diff = (a, b) => Math.round((b - a) / 864e5);
-    if (today < start) { const k = diff(today, start); return `Encore ${k} jour${k > 1 ? "s" : ""} avant la première surprise ✨`; }
+    if (today < start) { const k = diff(today, start); return `Encore ${k} jour${k > 1 ? "s" : ""} avant la première surprise`; }
     if (today < xmas) {
       const d = today.getDate(), k = diff(today, xmas);
-      if (!state.opened.includes(d)) return `Ta surprise du ${d} décembre t'attend ✨`;
-      return k === 1 ? "Demain, c'est Noël ✨" : `Plus que ${k} dodos avant Noël`;
+      if (!state.opened.includes(d)) return `Ta surprise du ${d} décembre t'attend`;
+      return k === 1 ? "Demain, c'est Noël" : `Plus que ${k} dodos avant Noël`;
     }
     return "Joyeux Noël ♥";
   }
@@ -143,7 +143,7 @@
     const y = u => 6 + 30 * Math.sin(Math.PI * (u % 1));
     let d = "";
     for (let i = 0; i <= 200; i++) { const u = (i / 200) * swags; d += (i ? "L" : "M") + (i / 200) * 1000 + " " + y(u).toFixed(2) + " "; }
-    const colors = ["#ffd98a", "#ff6b6b", "#8be0b5", "#fff4dc", "#ffb36b"];
+    const colors = ["#ffd98a", "#ff4d5e", "#fff4dc", "#f2b84b", "#ff4d5e"];
     let html = `<svg viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#2c2a24" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
     for (let i = 0; i < N; i++) {
       const f = (i + 0.5) / N, u = f * swags;
@@ -169,7 +169,7 @@
       Sound.thud();
       const inner = el.querySelector(".gift-inner");
       inner.classList.remove("nope"); void inner.offsetWidth; inner.classList.add("nope");
-      toast(`Patience… celui-ci s'ouvre le ${day} décembre ✨`);
+      toast(`Patience… celui-ci s'ouvre le ${day} décembre`);
       return;
     }
     openDay(el, day);
@@ -203,14 +203,15 @@
     stage.classList.add("show");
 
     // Paquet « solo » au centre de l'écran (animation FLIP depuis la grille)
-    const rect = el.getBoundingClientRect();
+    const elInner = el.querySelector(".gift-inner");
+    const rect = elInner.getBoundingClientRect();
     const S = Math.min(innerWidth * 0.68, innerHeight * 0.48, 360);
     const solo = h("div", "gift solo opening");
     solo.style.cssText = themeVars(day) + `width:${S}px;height:${S}px;left:${(innerWidth - S) / 2}px;top:${(innerHeight - S) / 2}px;`;
     solo.innerHTML = giftInner(day, d.type, true);
     stage.insertBefore(solo, cardWrap);
     current.solo = solo;
-    el.style.visibility = "hidden";
+    elInner.style.visibility = "hidden";
 
     const dx = rect.left + rect.width / 2 - innerWidth / 2;
     const dy = rect.top + rect.height / 2 - innerHeight / 2;
@@ -298,7 +299,7 @@
     c.solo && c.solo.remove();
     FX.clear();
 
-    c.el.style.visibility = "";
+    c.el.querySelector(".gift-inner").style.visibility = "";
     refresh();
     if (c.first) {
       c.el.classList.add("just-opened");
@@ -444,7 +445,7 @@
       try {
         if (navigator.share) { await navigator.share({ text }); return; }
         await navigator.clipboard.writeText(text);
-        toast("Message copié — il n'y a plus qu'à l'envoyer 💌");
+        toast("Message copié, il n'y a plus qu'à l'envoyer");
       } catch (e) { /* partage annulé */ }
     });
     el.onShow = () => {
@@ -472,7 +473,7 @@
         <div class="track"><div class="fill"></div></div>
         <span class="time">0:00</span>
       </div>
-      <p class="err" hidden>Ce message n'est pas encore arrivé jusqu'ici… reviens un peu plus tard 🎧</p>`;
+      <p class="err" hidden>Ce message n'est pas encore arrivé jusqu'ici… reviens un peu plus tard.</p>`;
     const a = Voice.el, playBtn = $(".play", el), fill = $(".fill", el), time = $(".time", el), bar = $(".track", el), viz = $(".viz", el), err = $(".err", el);
     const vctx = viz.getContext("2d");
     let alive = true, playing = false, broken = false;
@@ -572,7 +573,7 @@
   /* ---------- Accueil ---------- */
   function setupIntro() {
     $("#intro-name").textContent = CONFIG.prenom;
-    $("#for-name").textContent = CONFIG.prenom;
+    $("#plaque-name").textContent = CONFIG.prenom;
     $("#intro-text").textContent = CONFIG.intro || "";
     $("#eyebrow").textContent = `Décembre ${ANNEE}`;
     const intro = $("#intro");

@@ -20,7 +20,7 @@
 
 const CONFIG = {
   annee: 2026,
-  prenom: "Mon amour",          // ← son prénom ou son petit surnom
+  prenom: "Mathieu",            // ← son prénom ou son petit surnom
   signature: "Je t'aime ♥",     // ← signature par défaut des lettres
   intro: "24 jours, 24 petites surprises : des mots doux, des promesses, des lettres… et ma voix. Une case par jour, pas de triche !",
 };

@@ -72,7 +72,7 @@ const FX = (() => {
   const cv = document.getElementById("fx");
   const ctx = cv.getContext("2d");
   let W = 0, H = 0, parts = [], raf = null;
-  const COLORS = ["#f4dfa6", "#d9b36c", "#fff3d6", "#c23b4e", "#e8c77e", "#ffffff", "#3f8a6a", "#f0a8b4"];
+  const COLORS = ["#f4dfa6", "#d9b36c", "#fff3d6", "#c23b4e", "#e8c77e", "#ffffff", "#e0404f", "#f0a8b4"];
 
   function resize() {
     const dpr = Math.min(2, devicePixelRatio || 1);
