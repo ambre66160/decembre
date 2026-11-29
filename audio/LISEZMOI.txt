@@ -1,0 +1,2 @@
+Mets ici tes messages vocaux (mp3 ou m4a) avec les noms indiqués dans js/content.js
+ex : jour-03.mp3, jour-08.mp3, jour-13.mp3, jour-17.mp3, jour-20.mp3, jour-22.mp3
