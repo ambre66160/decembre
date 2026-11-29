@@ -35,11 +35,11 @@ Pendant vingt-quatre jours, une petite surprise t'attend ici chaque matin. Des m
 
 J'ai préparé chaque case en pensant à toi, à nous, et à tout ce que tu m'apportes sans même t'en rendre compte.
 
-Alors ouvre-les une par une, sans tricher (je le saurai…), et souris.`,
+Alors ouvre-les une par une, sans tricher (je le saurai…), et profite de chaque instant.`,
   },
   {
     jour: 2, type: "bon",
-    titre: "Un petit-déjeuner au lit",
+    titre: "Un petit-déjeuner au lit (dès que on peut se voir)",
     details: "Croissants, jus d'orange pressé et câlins compris. Tu choisis le jour, je m'occupe de tout le reste.",
     validite: "Un matin de ton choix",
   },
@@ -57,7 +57,7 @@ Alors ouvre-les une par une, sans tricher (je le saurai…), et souris.`,
     jour: 5, type: "bon",
     titre: "Un massage de 20 minutes",
     details: "Bougies, huile chaude et musique douce. Les soupirs de bonheur sont autorisés sans limite.",
-    validite: "Quand tu veux, même ce soir",
+    validite: "Quand tu veux !",
   },
   {
     jour: 6, type: "compliment",
@@ -66,7 +66,7 @@ Alors ouvre-les une par une, sans tricher (je le saurai…), et souris.`,
   {
     jour: 7, type: "lettre",
     titre: "Ce que j'aime chez toi",
-    texte: `J'aime ta façon de rire avant même d'avoir fini ta phrase.
+    texte: `J'aime ta façon de rire avant même d'avoir fini ta phrase et le fait que tes petites pommettes remontent, comme si ton bonheur se lisait sur ton visage.
 
 J'aime ta voix le matin, quand tu n'es pas encore tout à fait réveillé.
 
