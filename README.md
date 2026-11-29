@@ -53,3 +53,11 @@ En mode test, les cases ouvertes ne sont pas comptées : le vrai calendrier rest
 
 Chaque case s'ouvre automatiquement le jour J, à minuit, à l'heure de son téléphone.
 Sa progression (cases ouvertes, bons utilisés) est enregistrée dans son navigateur.
+
+## 5. L'installer sur son téléphone comme une app
+
+- **iPhone (Safari)** : ouvre le lien, touche **Partager** puis **Sur l'écran d'accueil**.
+- **Android (Chrome)** : ouvre le lien, touche le menu **⋮** puis **Ajouter à l'écran d'accueil** (ou **Installer l'application**).
+
+L'icône « Calendrier » apparaît alors sur son écran d'accueil et le site s'ouvre en plein écran, comme une vraie app.
+Sur iPhone, le mode silencieux coupe les musiques : il faut le désactiver pour les entendre.

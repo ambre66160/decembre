@@ -116,6 +116,7 @@
     $("#progress-bar").style.width = (count / 24) * 100 + "%";
     $("#progress-text").textContent = `${count} / 24 surprise${count > 1 ? "s" : ""} ouverte${count > 1 ? "s" : ""}`;
     $("#countdown").textContent = statusText();
+    updateTodayButton();
   }
 
   function statusText() {
@@ -149,6 +150,42 @@
     g.innerHTML = html;
   }
 
+  /* ---------- Téléphone : vibrations & blocage du défilement ---------- */
+  function buzz(pattern) {
+    if (!state.sound || !navigator.vibrate) return;
+    try { navigator.vibrate(pattern); } catch (e) {}
+  }
+  let savedScroll = 0;
+  function lockScroll() {
+    savedScroll = window.scrollY;
+    document.body.style.top = `-${savedScroll}px`;
+    document.body.classList.add("noscroll", "locked-scroll");
+  }
+  function unlockScroll() {
+    document.body.classList.remove("noscroll", "locked-scroll");
+    document.body.style.top = "";
+    window.scrollTo(0, savedScroll);
+  }
+
+  /* ---------- Bouton « surprise du jour » ---------- */
+  const btnToday = $("#btn-today");
+  function updateTodayButton() {
+    const n = now(), d = n.getDate();
+    const show = !UNLOCK_ALL && n.getFullYear() === ANNEE && n.getMonth() === 11 && d <= 24 && !state.opened.includes(d);
+    btnToday.hidden = !show;
+    if (show) { btnToday.dataset.day = d; $("span", btnToday).textContent = `Ouvrir le ${d} décembre`; }
+  }
+  btnToday.addEventListener("click", () => {
+    const day = +btnToday.dataset.day;
+    const el = grid.querySelector(`.gift[data-day="${day}"]`);
+    if (!el) return;
+    Sound.init();
+    const r = el.getBoundingClientRect();
+    const visible = r.top > 60 && r.bottom < innerHeight - 90;
+    if (!visible) el.scrollIntoView({ block: "center", behavior: REDUCED_MOTION ? "auto" : "smooth" });
+    setTimeout(() => onGift(el, day), visible ? 0 : 550);
+  });
+
   /* ---------- Toast ---------- */
   let toastTimer;
   function toast(msg) {
@@ -164,6 +201,7 @@
     Sound.init();
     if (!isUnlocked(day)) {
       Sound.thud();
+      buzz([15, 40, 15]);
       const inner = el.querySelector(".gift-inner");
       inner.classList.remove("nope"); void inner.offsetWidth; inner.classList.add("nope");
       toast(`Patience… celui-ci s'ouvre le ${day} décembre`);
@@ -192,7 +230,8 @@
     const first = !state.opened.includes(day);
     current = { el, day, data: d, first, soundtrack: null, card: null, solo: null };
 
-    document.body.classList.add("noscroll");
+    lockScroll();
+    if (!history.state || !history.state.stage) history.pushState({ stage: day }, "");
     Sound.duck(true);
     stage.hidden = false;
     closeBtn.classList.remove("show");
@@ -224,6 +263,7 @@
     const shakes = REDUCED_MOTION ? 0 : first ? 3 : 1;
     for (let i = 0; i < shakes; i++) {
       Sound.jingle(0.7 + i * 0.25);
+      buzz(25 + i * 20);
       const a = 3 + i * 2.5, y = 2 + i * 1.5;
       glow.animate([{ opacity: 0.2 + i * 0.25, transform: "scale(.9)" }, { opacity: 0.35 + i * 0.3, transform: `scale(${1 + i * 0.12})` }], { duration: 400, fill: "forwards", easing: "ease-out" });
       await inner.animate([
@@ -239,6 +279,7 @@
     // Le couvercle s'envole !
     Sound.whoosh();
     setTimeout(() => Sound.pop(), 120);
+    buzz([0, 120, 40, 60]);
     lid.animate([
       { transform: "none", opacity: 1 },
       { transform: "translate(-8%,-180%) rotate(-22deg)", opacity: 1, offset: 0.55 },
@@ -276,8 +317,10 @@
     busy = false;
   }
 
-  async function closeStage() {
+  async function closeStage(fromHistory = false) {
     if (!current || busy) return;
+    // Le bouton « retour » du téléphone ferme la surprise au lieu de quitter le site
+    if (!fromHistory && history.state && history.state.stage) { history.back(); return; }
     busy = true;
     const c = current;
     c.card && c.card.cleanup && c.card.cleanup();
@@ -304,12 +347,27 @@
       Sound.sparkle(6, 0.04);
     }
     Sound.duck(false);
-    document.body.classList.remove("noscroll");
+    unlockScroll();
     c.el.focus({ preventScroll: true });
     current = null;
     busy = false;
   }
-  closeBtn.addEventListener("click", closeStage);
+  closeBtn.addEventListener("click", () => closeStage());
+  if (history.state && history.state.stage) history.replaceState(null, "");
+  addEventListener("popstate", () => { if (current) closeStage(true); });
+
+  // Glisser vers le bas pour fermer (téléphone)
+  let touchY = null;
+  stage.addEventListener("touchstart", e => {
+    const scroller = e.target.closest(".paper");
+    touchY = (scroller && scroller.scrollTop > 0) || e.target.closest(".track") ? null : e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (touchY == null || !closeBtn.classList.contains("show")) return;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchY = null;
+    if (dy > 110) closeStage();
+  }, { passive: true });
   addEventListener("keydown", e => { if (e.key === "Escape") closeStage(); });
 
   /* ---------- Cartes ---------- */
@@ -430,6 +488,7 @@
       el.classList.add("used");
       setTimeout(() => {
         Sound.stamp();
+        buzz(60);
         const r = $(".ticket", el).getBoundingClientRect();
         FX.burst(r.left + r.width * 0.4, r.top + r.height / 2, 50);
       }, 180);

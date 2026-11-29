@@ -70,7 +70,7 @@ const Sound = (() => {
   }
 
   function init() {
-    if (ctx) { if (ctx.state === "suspended" && !document.hidden) ctx.resume(); return ctx; }
+    if (ctx) { if (ctx.state !== "running" && !document.hidden) ctx.resume(); return ctx; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
