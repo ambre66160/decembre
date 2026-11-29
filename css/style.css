@@ -262,7 +262,7 @@ button { font: inherit; color: inherit; }
 .big .plaque { font-size: clamp(13px, 7cqmin, 28px); }
 .plaque .lock { display: none; width: .8em; height: .8em; }
 .plaque .lock svg { width: 100%; height: 100%; display: block; }
-.gift:not(.solo) .gift-inner { inset: 17% 6% 5% 6%; container-type: size; opacity: 0; }
+.gift:not(.solo) .gift-inner { inset: 15% 3% 5% 3%; container-type: size; opacity: 0; }
 body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-bezier(.2, 1, .3, 1) var(--delay) backwards; }
 @keyframes drop {
   0% { opacity: 0; transform: translateY(-40%) scale(.8) rotate(-4deg); }
@@ -276,73 +276,21 @@ body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-
   position: absolute; inset: 0;
   transition: transform .5s cubic-bezier(.2, .9, .3, 1.3), filter .4s;
 }
-.gift-shadow {
-  position: absolute; left: 12%; right: 12%; bottom: 4%; height: 9%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), transparent 70%);
-  transition: transform .5s, opacity .5s;
-}
 .gift-glow {
   position: absolute; left: 0; right: 0; bottom: 40%; height: 55%;
   background: radial-gradient(ellipse at 50% 85%, rgba(255, 226, 150, .85), rgba(255, 200, 110, .25) 40%, transparent 70%);
   opacity: 0; transition: opacity .6s; pointer-events: none;
 }
-.gift-body {
-  position: absolute; left: 14%; right: 14%; bottom: 8%; height: 54%;
-  border-radius: 3px 3px 6px 6px; overflow: hidden;
-  background: var(--pattern), linear-gradient(160deg, var(--c1), var(--c2));
-  box-shadow:
-    inset 0 -1.5cqmin 3cqmin rgba(0, 0, 0, .28),
-    inset 0 .6cqmin 0 rgba(255, 255, 255, .12),
-    0 4cqmin 6cqmin -2cqmin rgba(0, 0, 0, .6);
+.gift-art {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 100%;
+  filter: drop-shadow(0 1.5cqmin 2cqmin rgba(0, 0, 0, .45));
 }
-.wide .gift-body { left: 17%; right: 17%; height: 60%; }
-.ribbon-v, .ribbon-h { position: absolute; background: linear-gradient(90deg, var(--rb2), var(--rb) 40%, var(--rb) 60%, var(--rb2)); }
-.ribbon-v { left: 50%; top: 0; bottom: 0; width: 13cqmin; transform: translateX(-50%); box-shadow: 0 0 0 .3cqmin rgba(0, 0, 0, .08); }
-.ribbon-h { left: 0; right: 0; top: 50%; height: 9cqmin; transform: translateY(-50%); background: linear-gradient(180deg, var(--rb2), var(--rb) 40%, var(--rb) 60%, var(--rb2)); }
-.gift-lid {
-  position: absolute; left: 10%; right: 10%; bottom: 60%; height: 15%;
-  border-radius: 3px; transform-origin: 12% 100%;
-  background: linear-gradient(160deg, var(--c1), var(--c2));
-  box-shadow: inset 0 .6cqmin 0 rgba(255, 255, 255, .18), inset 0 -1cqmin 1.5cqmin rgba(0, 0, 0, .2), 0 1.5cqmin 2cqmin -1cqmin rgba(0, 0, 0, .55);
+.gift-art .gift-lid {
+  transform-box: fill-box; transform-origin: 12% 100%;
   transition: transform .6s cubic-bezier(.3, 1.4, .5, 1);
 }
-.wide .gift-lid { left: 15%; right: 15%; bottom: 66%; }
-.wide .gift-glow { bottom: 46%; }
-.wide .gift-icon { bottom: 74%; }
-.wide .gift-tag { bottom: 38%; }
-.bow {
-  position: absolute; left: 50%; bottom: 80%; width: 36cqmin; height: 16cqmin;
-  transform: translateX(-50%); transform-origin: 50% 100%;
-}
-.bow i {
-  position: absolute; bottom: 0; width: 52%; height: 100%;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background:
-    radial-gradient(ellipse 30% 26% at 58% 58%, rgba(0, 0, 0, .38) 0 70%, transparent 100%),
-    linear-gradient(170deg, var(--rb) 30%, var(--rb2));
-  box-shadow: inset 0 .6cqmin 0 rgba(255, 255, 255, .25), 0 .6cqmin 1.2cqmin rgba(0, 0, 0, .3);
-}
-.bow i:first-child { left: 0; transform: rotate(-18deg); transform-origin: 100% 100%; }
-.bow i:nth-child(2) { right: 0; transform: scaleX(-1) rotate(-18deg); transform-origin: 0 100%; }
-.bow b {
-  position: absolute; left: 50%; bottom: -1cqmin; width: 8cqmin; height: 7cqmin;
-  transform: translateX(-50%); border-radius: 2cqmin;
-  background: linear-gradient(90deg, var(--rb2), var(--rb), var(--rb2));
-  box-shadow: 0 .5cqmin 1cqmin rgba(0, 0, 0, .3);
-}
-.gift-tag {
-  position: absolute; left: 50%; bottom: 35%; width: 23cqmin; height: 23cqmin;
-  transform: translate(-50%, 50%); border-radius: 50%;
-  display: grid; place-items: center;
-  font-family: var(--display); font-weight: 600; font-size: 10.5cqmin; color: #3a2610;
-  background: radial-gradient(circle at 32% 28%, #fff6d6, var(--gold-2) 25%, var(--gold) 55%, var(--gold-3));
-  box-shadow: 0 1cqmin 2.5cqmin rgba(0, 0, 0, .45), inset 0 0 0 1cqmin rgba(255, 255, 255, .22), inset 0 0 0 1.4cqmin rgba(120, 80, 30, .25);
-  transition: transform .4s;
-}
-.big .gift-tag { font-size: 9cqmin; width: 20cqmin; height: 20cqmin; }
-.tag-heart { width: 52%; height: 52%; color: #9e1b2c; display: block; }
-.tag-heart svg { width: 100%; height: 100%; display: block; }
-.gift:not(.solo) .gift-tag { width: 19cqmin; height: 19cqmin; }
+.gift-art .bow { transform-box: fill-box; transform-origin: 50% 70%; }
 .gift-icon {
   position: absolute; left: 50%; bottom: 68%; width: 15cqmin; height: 15cqmin;
   transform: translate(-50%, 40%) scale(.3); opacity: 0;
@@ -356,7 +304,6 @@ body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-
   .gift:not(.locked):hover .gift-inner { transform: translateY(-4%); }
   .gift:not(.locked):not(.opened):hover .gift-lid { transform: translateY(-14%) rotate(-3deg); }
   .gift:not(.locked):not(.opened):hover .gift-glow { opacity: .45; }
-  .gift:not(.locked):hover .gift-shadow { transform: scale(.85); opacity: .7; }
 }
 .gift:focus-visible .niche { box-shadow: 0 0 0 3px var(--ivory), 0 0 24px rgba(255, 230, 160, .8); }
 
@@ -389,16 +336,13 @@ body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-
     radial-gradient(rgba(255, 255, 255, .035) 1px, transparent 1.4px) 0 0 / 6px 6px,
     linear-gradient(180deg, #3d0711, #220309); }
 .gift.today .bow { animation: bowWiggle 3s ease-in-out infinite; }
-.gift.today .gift-tag { animation: tagGlow 2.6s ease-in-out infinite; }
 @keyframes halo { 50% { transform: scale(1.12); opacity: .55; } }
-@keyframes bowWiggle { 0%, 70%, 100% { transform: translateX(-50%); } 78% { transform: translateX(-50%) rotate(-8deg) scale(1.06); } 86% { transform: translateX(-50%) rotate(6deg); } 93% { transform: translateX(-50%) rotate(-3deg); } }
-@keyframes tagGlow { 50% { box-shadow: 0 0 4cqmin 1cqmin rgba(255, 225, 150, .75), inset 0 0 0 1cqmin rgba(255, 255, 255, .3); } }
+@keyframes bowWiggle { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-9deg) scale(1.08); } 86% { transform: rotate(7deg); } 93% { transform: rotate(-3deg); } }
 
 /* ouvert */
-.gift.opened .gift-lid { transform: translate(-16%, -40%) rotate(-24deg); }
+.gift.opened .gift-lid { transform: translate(-5%, -12%) rotate(-14deg); }
 .gift.opened .gift-glow { opacity: .75; animation: flicker 3.5s ease-in-out infinite; }
 .gift.opened .gift-icon { opacity: 1; transform: translate(-50%, -10%) scale(1); bottom: 64%; animation: float 3.2s ease-in-out infinite 1s; }
-.gift.opened .gift-tag { transform: translate(-50%, 50%) scale(.85); }
 .gift.just-opened .gift-inner { animation: justOpened .9s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes flicker { 50% { opacity: .5; } }
 @keyframes float { 50% { transform: translate(-50%, -22%) scale(1); } }
@@ -469,6 +413,7 @@ body.ready .gift:not(.solo) .gift-inner { opacity: 1; animation: drop .9s cubic-
 
 .gift.solo { position: absolute; z-index: 1; opacity: 1; animation: none !important; cursor: default; pointer-events: none; }
 .gift.solo .gift-inner { transition: none; }
+.gift.solo .gift-art { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .5)); }
 .gift-beam {
   position: absolute; left: 50%; bottom: 60%; width: 60%; height: 140%;
   transform: translateX(-50%) scaleY(0); transform-origin: 50% 100%; opacity: 0;

@@ -78,13 +78,10 @@
   function giftInner(day, type, solo = false) {
     const niche = solo ? "" : `<span class="niche" aria-hidden="true"></span><span class="plaque"><em class="lock">${LOCK}</em>${day}</span>`;
     return `${niche}
-      <div class="gift-inner">
-        <div class="gift-shadow"></div>
+      <div class="gift-inner" style="--tilt:${solo ? 0 : GiftArt.tilt(day)}deg">
         <div class="gift-glow"></div>
         ${solo ? '<div class="gift-beam"></div>' : ""}
-        <div class="gift-body"><span class="ribbon-v"></span><span class="ribbon-h"></span></div>
-        <div class="gift-lid"><span class="ribbon-v"></span><div class="bow"><i></i><i></i><b></b></div></div>
-        <span class="gift-tag">${solo ? `<span>${day}</span>` : `<span class="tag-heart">${ICONS.compliment}</span>`}</span>
+        ${GiftArt.svg(day, solo)}
         <span class="gift-icon">${ICONS[type] || ICONS.compliment}</span>
       </div>`;
   }
