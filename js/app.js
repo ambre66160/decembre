@@ -63,13 +63,14 @@
     compliment: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>',
     lettre: '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
     bon: '<svg viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 7v10" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1.6 1.6"/></svg>',
+    photo: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 6l1.5-2.2h4L15.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.4" fill="currentColor"/></svg>',
     audio: '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>',
   };
   const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   const ORN = '<svg class="orn" viewBox="0 0 240 20" aria-hidden="true"><path d="M10 10 H95 M145 10 H230" stroke="currentColor" stroke-width=".8"/><circle cx="102" cy="10" r="1.8" fill="currentColor"/><circle cx="138" cy="10" r="1.8" fill="currentColor"/><path d="M120 1 L127 10 L120 19 L113 10 Z" fill="currentColor"/></svg>';
   const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
   const PAUSE = '<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
-  const TYPE_LABEL = { compliment: "Un compliment", lettre: "Une lettre", bon: "Un bon cadeau", audio: "Un message vocal" };
+  const TYPE_LABEL = { compliment: "Un compliment", lettre: "Une lettre", bon: "Un bon cadeau", audio: "Un message vocal", photo: "Un souvenir" };
 
   function dayData(day) {
     return JOURS.find(j => Number(j.jour) === day) || { jour: day, type: "compliment", texte: "Une surprise arrive bientôt…" };
@@ -372,12 +373,34 @@
 
   /* ---------- Cartes ---------- */
   function buildCard(d, day) {
-    const builders = { compliment: cardCompliment, lettre: cardLettre, bon: cardBon, audio: cardAudio };
+    const builders = { compliment: cardCompliment, lettre: cardLettre, bon: cardBon, audio: cardAudio, photo: cardPhoto };
     return (builders[d.type] || cardCompliment)(d, day);
   }
 
   function photoHTML(d) {
     return d.photo ? `<figure class="polaroid"><img src="${esc(d.photo)}" alt=""></figure>` : "";
+  }
+
+  // — Photo —
+  function cardPhoto(d, day) {
+    const el = h("div", "card photo-card");
+    el.innerHTML = `
+      <p class="kicker">${day} décembre · ${TYPE_LABEL.photo}</p>
+      <figure class="big-polaroid">
+        <div class="pic"><img alt=""><span class="pic-missing">Photo à venir…</span></div>
+        <figcaption></figcaption>
+      </figure>`;
+    const img = $("img", el), pic = $(".pic", el);
+    img.addEventListener("error", () => pic.classList.add("missing"));
+    if (d.photo) img.src = d.photo; else pic.classList.add("missing");
+    $("figcaption", el).textContent = d.legende || "";
+    el.onShow = () => {
+      el.classList.add("develop");
+      const r = $(".big-polaroid", el).getBoundingClientRect();
+      FX.sparkles(r.left, r.top, r.width, r.height, 30);
+      setTimeout(() => current && current.card === el && FX.hearts(r.left + r.width / 2, r.bottom + 10, 14, r.width / 2 + 80), 1600);
+    };
+    return el;
   }
 
   // — Compliment —

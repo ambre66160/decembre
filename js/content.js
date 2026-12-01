@@ -7,6 +7,7 @@
    - "lettre"     → titre, texte (saute une ligne vide pour un nouveau paragraphe)
    - "bon"        → titre, details, validite
    - "audio"      → titre, fichier (ex: "audio/jour-03.mp3"), description
+   - "photo"      → photo (ex: "images/jour-11.jpg"), legende (petit mot manuscrit sous la photo)
 
    Options pour toutes les cases :
    - photo   : "images/nous.jpg"  (une photo affichée façon polaroid)
@@ -91,8 +92,9 @@ Et j'aime, plus que tout, la personne que je deviens quand je suis avec toi.`,
     validite: "Valable pour une soirée",
   },
   {
-    jour: 11, type: "compliment",
-    texte: "Tu es doux, patient et attentionné. Le monde a de la chance de t'avoir — et moi, encore plus.",
+    jour: 11, type: "photo",
+    photo: "images/jour-11.jpg",
+    legende: "Toi et moi ♥",
   },
   {
     jour: 12, type: "lettre",
@@ -135,8 +137,9 @@ Et je te promets de ne jamais arrêter de te dire à quel point tu comptes pour 
     description: "Le jour où tout a commencé.",
   },
   {
-    jour: 18, type: "compliment",
-    texte: "Tu as le don de rendre magiques les choses les plus simples. Un café, une balade, un dimanche : avec toi, tout devient un souvenir.",
+    jour: 18, type: "photo",
+    photo: "images/jour-18.jpg",
+    legende: "Mon souvenir préféré",
   },
   {
     jour: 19, type: "bon",

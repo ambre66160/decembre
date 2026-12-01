@@ -16,6 +16,7 @@ Tout se passe dans **`js/content.js`** :
 | `lettre`     | `titre`, `texte`, `signature` (optionnel) |
 | `bon`        | `titre`, `details`, `validite`           |
 | `audio`      | `titre`, `fichier`, `description`        |
+| `photo`      | `photo`, `legende` (petit mot manuscrit) |
 
 Options pour toutes les cases :
 - `photo: "images/nous.jpg"` : affiche une photo façon polaroid
