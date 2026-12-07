@@ -76,20 +76,20 @@ J'aime que tu te souviennes des petits détails, ceux que personne d'autre ne re
 Et j'aime, plus que tout, la personne que je deviens quand je suis avec toi.`,
   },
   {
-    jour: 8, type: "audio",
-    titre: "Pourquoi je t'aime",
-    fichier: "audio/jour-08.mp3",
-    description: "Écoute jusqu'au bout…",
+    jour: 8, type: "bon",
+    titre: "Soirée film : c'est toi qui choisis",
+    details: "Sans négocier, sans soupirer, sans regarder mon téléphone. Plaid, popcorn et chocolat chaud inclus.",
+    validite: "Valable pour une soirée",
   },
   {
     jour: 9, type: "compliment",
     texte: "J'adore la façon dont tu me regardes quand tu crois que je ne te vois pas.",
   },
   {
-    jour: 10, type: "bon",
-    titre: "Soirée film : c'est toi qui choisis",
-    details: "Sans négocier, sans soupirer, sans regarder mon téléphone. Plaid, popcorn et chocolat chaud inclus.",
-    validite: "Valable pour une soirée",
+    jour: 10, type: "audio",
+    titre: "Pourquoi je t'aime",
+    fichier: "audio/jour-10.mp3",
+    description: "Écoute jusqu'au bout…",
   },
   {
     jour: 11, type: "photo",
