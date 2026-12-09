@@ -107,9 +107,9 @@ Je ne savais pas encore que ce serait le début de tout. Mais une partie de moi,
   },
   {
     jour: 13, type: "audio",
-    titre: "Notre chanson",
+    titre: "5 questions sur nous",
     fichier: "audio/jour-13.mp3",
-    description: "Je te la chante. Sois indulgent.",
+    description: "Écoute bien mes questions… Réponds-moi après, je veux tout savoir.",
   },
   {
     jour: 14, type: "bon",
