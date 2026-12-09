@@ -101,7 +101,7 @@ Et j'aime, plus que tout, la personne que je deviens quand je suis avec toi.`,
     titre: "Notre premier souvenir",
     texte: `Tu te souviens de ce jour-là ?
 
-Moi je m'en souviens de tout : de ce que tu portais, de ce que tu as dit, et de ce petit nœud dans mon ventre quand tu m'as souri.
+Moi je m'en souviens de tout : de ce que tu portais, de ce que tu as dit, et de ce petit nœud dans mon ventre quand tu m'as souri pour la première fois.
 
 Je ne savais pas encore que ce serait le début de tout. Mais une partie de moi, je crois, l'avait déjà deviné.`,
   },
